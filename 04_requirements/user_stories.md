@@ -73,7 +73,7 @@
 ### US-13 — Reconcile and explain historical performance
 **As a** Sales Director, **I want** the overall outcome and segment rates with denominator and sample size, **so that** I can choose hypotheses to test.
 
-**AC:** Given the reference CSV, the unfiltered report shows 45,211 records and 5,289 subscriptions. When selecting prior outcome success, the segment shows 978/1,511 with the portfolio baseline unchanged. Tháng is month-of-year.
+**AC:** Given the reference CSV, the unfiltered report shows 45,211 records and 5,289 subscriptions. When selecting prior outcome success, the segment shows 978/1,511 with the portfolio baseline unchanged. Month means month-of-year.
 
 ### US-14 — Compare ranking performance at equal capacity
 **As a** Telesales Manager, **I want** lift and capture by model and capacity, **so that** I can propose a pilot capacity.

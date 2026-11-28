@@ -45,3 +45,5 @@ Do not publish a currency result until `C`, `V`, staffing capacity, and control-
 
 ## Explainability requirement
 Show 2–3 reason codes based on permitted features, such as a verified prior positive outcome or an approved prior-contact recency band. Reason codes support agent trust and review; they must not expose sensitive or prohibited attributes.
+
+`artifacts/cost_benefit_scenarios.csv` compares ranked with random selection on the same holdout and number of slots. Its currency inputs stay blank until Finance approves them.

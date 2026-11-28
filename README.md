@@ -1,47 +1,96 @@
 # Bank Telemarketing Optimization
 
-## 1. Câu hỏi kinh doanh
+## 1. Business question
 
-Với năng lực gọi có hạn, đội Telesales nên ưu tiên hồ sơ nào để cải thiện kết quả mở tiền gửi kỳ hạn? Sales Director dùng phân tích để quyết định có nên thử nghiệm hàng đợi ưu tiên. Compliance dùng bộ yêu cầu để kiểm soát điều kiện liên hệ và tiêu chí dừng.
+**With limited calling capacity, which records should the telesales team prioritize to improve term-deposit subscriptions?**
 
-## 2. Nguồn dữ liệu
+This BA/DA case study helps a Sales Director decide whether to pilot a prioritized call queue, and gives Compliance requirements for contact eligibility and stopping criteria.
 
-Một tệp [UCI Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), phiên bản `bank-full.csv`, gồm **45.211 bản ghi, 16 biến đầu vào và nhãn y**. UCI mô tả tệp theo thứ tự ngày. Tệp có tháng và ngày trong tháng của lần liên hệ gần nhất, nên không xác định được năm hoặc khoảng thời gian chính xác từ bản trích xuất. UCI công bố bộ dữ liệu theo CC BY 4.0.
+**Tools:** SQL (DuckDB) · Python · Power BI
 
-## 3. Xử lý và phương pháp
+[Download Power BI report](https://github.com/Manh2k5QH/bank-marketing-insights/raw/refs/heads/main/05_power_bi/Bank_Marketing_Insights.pbix) · [Executive one-pager](06_summary/executive_one_pager.md) · [SQL](02_data_analysis/sql/)
 
-- Đối soát tổng dòng và kết quả đăng ký bằng DuckDB và CSV. Giữ `unknown` như một giá trị được ghi nhận. Một dòng là một bản ghi nguồn. `row_id` là chỉ mục trong snapshot.
-- Phân tích tỷ lệ cùng cỡ mẫu theo kết quả chiến dịch trước và số lượt liên hệ ghi nhận, dùng toàn bộ 45.211 dòng.
-- Đánh giá Logistic Regression và Gradient Boosting trên 30% dòng cuối, huấn luyện trên 70% đầu. Bỏ `duration`, `campaign`, `contact`, `day`, `month` khỏi predictors vì dữ liệu ghi nhận trạng thái của lần liên hệ cuối. Các trường còn lại cần hợp đồng snapshot trước khi triển khai CRM.
+## 2. Data sources
 
-## 4. Kết quả chính
+The [UCI Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) dataset, file [`bank-full.csv`](data/bank-full.csv), contains **45,211 records, 16 input variables and the target `y`**. One row is one source record, not necessarily one unique customer.
 
-1. **5.289/45.211 (11,70%)** bản ghi có đăng ký. Đây là mốc toàn mẫu cho các biểu đồ mô tả.
-2. Nhóm từng có kết quả `success` đạt **64,73% (978/1.511)** so với **9,16% (3.386/36.959)** ở nhóm `unknown`. Đây là tín hiệu để kiểm tra chất lượng lịch sử CRM.
-3. Nhóm ghi nhận một lượt liên hệ đạt **14,60%** trên 17.544 dòng, còn nhóm 6+ đạt **5,81%** trên 4.355 dòng. Khác biệt có thể do cách chọn hồ sơ để gọi lại.
-4. Logistic Regression trên holdout chọn **4.069/13.564** dòng ở top 30%, đạt **45,66% precision**, **53,87% capture**, **1,80× lift** so với tỷ lệ holdout **25,43%**.
+UCI publishes the dataset under **CC BY 4.0** and describes the file as ordered by date. It records the month and day of the last contact but no year, so exact dates cannot be determined from the extract.
 
-![Tỷ lệ đăng ký theo phân khúc](02_data_analysis/artifacts/conversion_by_segment.png)
+## 3. Preparation and analytical choices
 
-[Phân bố kết quả](02_data_analysis/artifacts/campaign_outcomes.png) · [Lift và capture theo công suất](02_data_analysis/artifacts/topk_lift_capture.png) · [Đặc tả Power BI](06_summary/power_bi_implementation.md). Hai biểu đồ phân tích và biểu đồ benchmark là bản xem trước. [Mở report Power BI (.pbix)](05_power_bi/Bank_Marketing_Insights.pbix) · [Hướng dẫn report và model](05_power_bi/README.md).
+- **Keep `unknown` as a recorded category.** It is not silently imputed.
+- **Report rates with their sample sizes.** Descriptive analysis uses all 45,211 records.
+- **Evaluate in source order.** Logistic Regression and Gradient Boosting train on the first 70% of rows and are tested on the last 30%.
+- **Exclude last-contact fields from the models.** `duration`, `campaign`, `contact`, `day` and `month` are not predictors. The remaining fields still need a point-in-time snapshot contract before CRM use.
 
-## 5. Đề xuất hành động
+[KPI definitions](02_data_analysis/data_analysis_and_kpi.md) · [Model and pilot design](03_model_and_value/model_and_value.md) · [SQL](02_data_analysis/sql/)
 
-Telesales và Analytics nên thử nghiệm ngẫu nhiên BAU và xếp hạng, phân bổ năng lực gọi tương đương và chọn công suất theo staffing. Compliance phải duyệt consent, suppression, contact cap và tiêu chí dừng trước khi chạy. Sales xem xét mở rộng dựa trên chênh lệch tỷ lệ đăng ký theo nhóm được phân bổ và kết quả guardrail.
+## 4. Key findings
 
-## 6. Hạn chế
+1. **Overall subscription rate is 11.70%** (5,289 of 45,211 records). This is the baseline for the descriptive charts.
+2. **Prior campaign success is a strong signal.** Records with a previous `success` outcome subscribed at **64.73%** (978/1,511), versus **9.16%** (3,386/36,959) for `unknown`.
+3. **More recorded contacts coincide with lower rates.** One contact: **14.60%** of 17,544 records; six or more: **5.81%** of 4,355. The gap may reflect which records were selected for repeat calls.
+4. **Ranking concentrates subscribers.** On the holdout, Logistic Regression's top 30% (**4,069 of 13,564** records) reached **45.66% precision**, **53.87% capture** and **1.80× lift** over the **25.43%** holdout rate.
 
-Thiếu mã khách hàng, lịch sử sự kiện gọi, trạng thái đủ điều kiện, nhóm đối chứng, chi phí và giá trị tiền gửi. Dữ liệu không cho phép đếm khách hàng duy nhất, đo tỷ lệ kết nối, dựng chuỗi thời gian đầy đủ hay kết luận ROI. Hiệu quả offline là khả năng xếp hạng trên mẫu holdout lịch sử.
+## Dashboard
 
-## Hồ sơ bàn giao
+The [Power BI report](05_power_bi/Bank_Marketing_Insights.pbix) has three pages: **Campaign overview**, **Prioritization** and **Data quality**.
 
-- [Bối cảnh và stakeholder](01_context_and_stakeholders/context_and_process.md) · [BRD](04_requirements/BRD.md) · [User stories](04_requirements/user_stories.md) · [RTM](04_requirements/RTM.md) · [UAT](04_requirements/RTM_test_cases_and_UAT.md)
-- [Sơ đồ AS-IS/TO-BE](04_requirements/process_diagrams/bank_telemarketing_process.drawio) · [Luồng BA, ERD và pilot](04_requirements/process_diagrams/analysis_delivery.drawio)
-- [KPI](02_data_analysis/data_analysis_and_kpi.md) · [DuckDB](02_data_analysis/sql/README.md) · [Mô hình và pilot](03_model_and_value/model_and_value.md) · [Nhật ký rà soát](06_summary/portfolio_review.md)
+The charts below are generated by the Python pipeline; they are not Power BI screenshots.
 
-## Chạy lại
+![Subscription rate by segment](02_data_analysis/artifacts/conversion_by_segment.png)
 
-Từ thư mục dự án với Python và các phiên bản trong `requirements.txt`.
+*Subscription rate and record count by previous outcome, contact count and job.*
+
+<details>
+<summary>View the other two charts</summary>
+
+### Campaign outcomes
+
+![Campaign outcomes](02_data_analysis/artifacts/campaign_outcomes.png)
+
+### Lift and capture by capacity
+
+![Lift and capture](02_data_analysis/artifacts/topk_lift_capture.png)
+
+*Logistic Regression on the 30% holdout.*
+
+</details>
+
+## 5. Recommendation
+
+**Run a randomized pilot comparing the ranked queue with business-as-usual**, with equal calling capacity in both arms and the capacity band chosen from actual staffing.
+
+Compliance should approve consent, suppression, contact caps and stopping criteria before launch. Decide on expansion from the difference in subscription rate between assigned groups, together with the guardrail results.
+
+## 6. Known limitations
+
+- **Missing operational data:** no customer ID, call event history, eligibility status, control group, costs or deposit value.
+- **No ROI or causal claim:** offline metrics measure ranking on a historical holdout, not business impact.
+- **No time series:** unique customers, connection rate and a full timeline cannot be derived.
+- **Simulated stakeholders:** roles, process, requirements and approvals are portfolio assumptions. Business and CRM UAT have not been run.
+- **Power BI refresh is not portable yet:** queries use absolute local paths, and the three dimension CSVs they read (`DimMonth`, `DimOutcome`, `DimAttempt`) are not in this repository.
+
+## Project deliverables
+
+- [Context and stakeholders](01_context_and_stakeholders/context_and_process.md), [executive one-pager](06_summary/executive_one_pager.md) and [risks and decisions](06_summary/risk_and_decisions.md).
+- [Business requirements](04_requirements/BRD.md), [user stories](04_requirements/user_stories.md), [business rules](04_requirements/business_rules.md) and [backlog](04_requirements/backlog/jira_trello_backlog.csv).
+- [Traceability matrix](04_requirements/RTM.md) and [test cases / UAT](04_requirements/RTM_test_cases_and_UAT.md).
+- [AS-IS / TO-BE diagrams](04_requirements/process_diagrams/bank_telemarketing_process.drawio), [delivery and pilot diagrams](04_requirements/process_diagrams/analysis_delivery.drawio) and [CRM queue wireframe](04_requirements/wireframes/crm_priority_queue.svg).
+- [SQL](02_data_analysis/sql/), [analysis outputs](02_data_analysis/artifacts/), [model outputs](03_model_and_value/artifacts/) and the [Power BI project](05_power_bi/).
+
+## Validation
+
+Reference totals are **45,211 records, 5,289 subscriptions and 11.70%**. [SQL quality checks](02_data_analysis/sql/01_bank_marketing_views.sql) cover row count, subscription count, null age and source value domains. [Test cases](04_requirements/RTM_test_cases_and_UAT.md) define the report acceptance checks.
+
+## How to view and run
+
+Download the [.pbix file](https://github.com/Manh2k5QH/bank-marketing-insights/raw/refs/heads/main/05_power_bi/Bank_Marketing_Insights.pbix) and open it in **Power BI Desktop**. Imported data is embedded, so no refresh is needed to view it. In Desktop, use **Ctrl+click** on the page navigation icons.
+
+<details>
+<summary>Reproduce the analysis and SQL checks</summary>
+
+Run from the repository root with **Python 3.12 or later**:
 
 ```shell
 python -m pip install -r requirements.txt
@@ -49,3 +98,16 @@ python scripts/build_portfolio.py --input data/bank-full.csv --output 02_data_an
 python 03_model_and_value/run_models.py --input data/bank-full.csv --output 03_model_and_value/artifacts
 ```
 
+For SQL, start DuckDB with `duckdb bank_marketing.duckdb`, then run:
+
+```sql
+CREATE OR REPLACE TABLE bank_campaign AS
+SELECT * FROM read_csv('data/bank-full.csv', delim=';', header=true, all_varchar=true);
+
+.read 02_data_analysis/sql/01_bank_marketing_views.sql
+.read 02_data_analysis/sql/02_business_questions.sql
+.read 02_data_analysis/sql/03_model_input_contract.sql
+SELECT * FROM qa_campaign_checks;
+```
+
+</details>
