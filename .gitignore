@@ -1,0 +1,24 @@
+# Local environments and caches
+**/.pbi/
+**/__pycache__/
+**/.pytest_cache/
+.venv/
+node_modules/
+*.pyc
+*.pyo
+*.tmp
+*.bak
+*.lock
+# Personal AI configuration and skills
+.cursor/
+.agents/
+.codex/
+**/SKILL.md
+**/AGENTS.md
+**/CLAUDE.md
+# Working documents
+*.doc
+*.docx
+~$*
+.DS_Store
+Thumbs.db

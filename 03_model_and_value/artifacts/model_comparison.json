@@ -1,0 +1,97 @@
+{
+  "features": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "excluded_features": [
+    "duration",
+    "campaign",
+    "contact",
+    "day",
+    "month"
+  ],
+  "split": "chronological 70/30",
+  "results": [
+    {
+      "model": "logistic_regression",
+      "roc_auc": 0.7206788502244484,
+      "pr_auc": 0.49195604334485116,
+      "holdout_rate": 0.25427602477145383,
+      "points": [
+        {
+          "top_k": 0.1,
+          "selected_records": 1356,
+          "precision": 0.6474926253687315,
+          "capture": 0.2545665410263845,
+          "lift": 2.546416344013185
+        },
+        {
+          "top_k": 0.2,
+          "selected_records": 2712,
+          "precision": 0.5302359882005899,
+          "capture": 0.41693244418672076,
+          "lift": 2.085277165541549
+        },
+        {
+          "top_k": 0.3,
+          "selected_records": 4069,
+          "precision": 0.4566232489555173,
+          "capture": 0.538706871556973,
+          "lift": 1.7957778338163632
+        },
+        {
+          "top_k": 0.5,
+          "selected_records": 6782,
+          "precision": 0.37260395163668536,
+          "capture": 0.7326761380110177,
+          "lift": 1.4653522760220354
+        }
+      ]
+    },
+    {
+      "model": "gradient_boosting",
+      "roc_auc": 0.6557205789552359,
+      "pr_auc": 0.3758794947837424,
+      "holdout_rate": 0.25427602477145383,
+      "points": [
+        {
+          "top_k": 0.1,
+          "selected_records": 1356,
+          "precision": 0.43215339233038347,
+          "capture": 0.1699043200927805,
+          "lift": 1.6995443936124446
+        },
+        {
+          "top_k": 0.2,
+          "selected_records": 2712,
+          "precision": 0.41629793510324486,
+          "capture": 0.3273412583357495,
+          "lift": 1.637189095894582
+        },
+        {
+          "top_k": 0.3,
+          "selected_records": 4069,
+          "precision": 0.4000983042516589,
+          "capture": 0.4720208756161206,
+          "lift": 1.5734802548186435
+        },
+        {
+          "top_k": 0.5,
+          "selected_records": 6782,
+          "precision": 0.3450309643173105,
+          "capture": 0.6784575239199768,
+          "lift": 1.3569150478399536
+        }
+      ]
+    }
+  ]
+}

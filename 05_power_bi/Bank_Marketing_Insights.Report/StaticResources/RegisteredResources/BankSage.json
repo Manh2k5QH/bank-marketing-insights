@@ -1,0 +1,28 @@
+{
+  "name": "Bank Sage",
+  "dataColors": [
+    "#617A75",
+    "#91BEB5",
+    "#282424",
+    "#80A79F",
+    "#D2DDD7",
+    "#AFBFB6"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#282424",
+  "tableAccent": "#80A79F",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 34
+    }
+  }
+}

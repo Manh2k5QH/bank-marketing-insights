@@ -1,0 +1,4 @@
+scenario,holdout_records,priority_share,selected_records,priority_conversion_rate,holdout_baseline_rate,observed_priority_subscriptions,expected_random_subscriptions,offline_difference,cost_per_attempt,value_per_conversion,notes
+Limited capacity,13564,0.1,1356,0.6474926253687315,0.25427602477145383,878,344.8,533.2,,,Offline same-cohort comparison. Currency inputs require Finance and pilot evidence.
+Base candidate,13564,0.3,4069,0.4566232489555173,0.25427602477145383,1858,1034.65,823.35,,,Offline same-cohort comparison. Currency inputs require Finance and pilot evidence.
+Capacity expansion,13564,0.5,6782,0.37260395163668536,0.25427602477145383,2527,1724.5,802.5,,,Offline same-cohort comparison. Currency inputs require Finance and pilot evidence.

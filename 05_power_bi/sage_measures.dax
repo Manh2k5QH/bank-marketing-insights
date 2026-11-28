@@ -1,0 +1,61 @@
+Records = COUNTROWS(FactCampaign)
+
+Subscriptions = SUM(FactCampaign[conversion_flag])
+
+Subscription Rate = DIVIDE([Subscriptions], [Records])
+
+Portfolio Rate = CALCULATE([Subscription Rate], REMOVEFILTERS())
+
+Recorded Attempts = SUM(FactCampaign[campaign])
+
+Attempts per Subscription = DIVIDE([Recorded Attempts], [Subscriptions])
+
+Unknown Channel Records = CALCULATE([Records], KEEPFILTERS(FactCampaign[contact] = "unknown"))
+
+Unknown Channel Share = DIVIDE([Unknown Channel Records], [Records])
+
+Unknown Education Share = DIVIDE(CALCULATE([Records], KEEPFILTERS(FactCampaign[education] = "unknown")), [Records])
+
+Benchmark Precision = IF(COUNTROWS(ModelBenchmark) = 1, SELECTEDVALUE(ModelBenchmark[precision]))
+
+Benchmark Capture = IF(COUNTROWS(ModelBenchmark) = 1, SELECTEDVALUE(ModelBenchmark[capture]))
+
+Benchmark Lift = IF(COUNTROWS(ModelBenchmark) = 1, SELECTEDVALUE(ModelBenchmark[lift]))
+
+Benchmark Selected = IF(COUNTROWS(ModelBenchmark) = 1, SELECTEDVALUE(ModelBenchmark[selected_records]))
+
+Holdout Rate = SELECTEDVALUE(ModelBenchmark[holdout_rate])
+
+Card Selected = VAR M = IF(ISFILTERED(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), "logistic_regression")
+VAR K = IF(ISFILTERED(ModelBenchmark[top_k]), SELECTEDVALUE(ModelBenchmark[top_k]), 0.3)
+RETURN IF(NOT ISBLANK(M) && NOT ISBLANK(K), CALCULATE(MAX(ModelBenchmark[selected_records]), REMOVEFILTERS(ModelBenchmark), ModelBenchmark[model] = M, ModelBenchmark[top_k] = K))
+
+Card Precision = VAR M = IF(ISFILTERED(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), "logistic_regression")
+VAR K = IF(ISFILTERED(ModelBenchmark[top_k]), SELECTEDVALUE(ModelBenchmark[top_k]), 0.3)
+RETURN IF(NOT ISBLANK(M) && NOT ISBLANK(K), CALCULATE(MAX(ModelBenchmark[precision]), REMOVEFILTERS(ModelBenchmark), ModelBenchmark[model] = M, ModelBenchmark[top_k] = K))
+
+Card Lift = VAR M = IF(ISFILTERED(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), "logistic_regression")
+VAR K = IF(ISFILTERED(ModelBenchmark[top_k]), SELECTEDVALUE(ModelBenchmark[top_k]), 0.3)
+RETURN IF(NOT ISBLANK(M) && NOT ISBLANK(K), CALCULATE(MAX(ModelBenchmark[lift]), REMOVEFILTERS(ModelBenchmark), ModelBenchmark[model] = M, ModelBenchmark[top_k] = K))
+
+Captured outcomes = VAR M = IF(ISFILTERED(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), "logistic_regression")
+VAR K = IF(ISFILTERED(ModelBenchmark[top_k]), SELECTEDVALUE(ModelBenchmark[top_k]), 0.3)
+RETURN IF(NOT ISBLANK(M) && NOT ISBLANK(K), CALCULATE(MAX(ModelBenchmark[capture]), REMOVEFILTERS(ModelBenchmark), ModelBenchmark[model] = M, ModelBenchmark[top_k] = K))
+
+Outside selection = IF(NOT ISBLANK([Captured outcomes]), 1 - [Captured outcomes])
+
+Display Records = IF(NOT ISBLANK([Records]), FORMAT([Records], "#,0", "en-US"))
+
+Display Subscriptions = IF(NOT ISBLANK([Subscriptions]), FORMAT([Subscriptions], "#,0", "en-US"))
+
+Display Subscription Rate = IF(NOT ISBLANK([Subscription Rate]), FORMAT([Subscription Rate], "0.00%", "en-US"))
+
+Display Card Selected = IF(NOT ISBLANK([Card Selected]), FORMAT([Card Selected], "#,0", "en-US"))
+
+Display Card Precision = IF(NOT ISBLANK([Card Precision]), FORMAT([Card Precision], "0.00%", "en-US"))
+
+Display Card Lift = IF(NOT ISBLANK([Card Lift]), FORMAT([Card Lift], "0.00", "en-US") & "x")
+
+Display Unknown Channel Share = IF(NOT ISBLANK([Unknown Channel Share]), FORMAT([Unknown Channel Share], "0.00%", "en-US"))
+
+Display Unknown Education Share = IF(NOT ISBLANK([Unknown Education Share]), FORMAT([Unknown Education Share], "0.00%", "en-US"))
