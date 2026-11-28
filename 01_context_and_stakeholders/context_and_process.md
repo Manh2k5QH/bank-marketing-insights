@@ -46,9 +46,10 @@ A retail bank runs a calling campaign to sell term deposits. Telesales capacity 
 ## AS-IS process
 1. Marketing creates a list based on campaign criteria.
 2. The list is loaded into the CRM/queue; priority may be based on manual rules.
-3. The agent calls the customer; outcomes, call count, and notes are updated.
-4. The supervisor monitors call volume and conversion after the campaign ends.
-5. Opt-out/complaint feedback may need to be synchronized with the suppression list.
+3. The agent calls the customer. If the customer is not reached, the record stays in the queue for retry (assumption to confirm).
+4. When reached, outcomes, call count, and notes are updated.
+5. The supervisor monitors call volume and conversion after the campaign ends.
+6. Opt-out/complaint feedback may need to be synchronized with the suppression list.
 
 **Pain points to confirm:** inconsistent prioritization; missing reason codes; no cross-campaign frequency control; volume-oriented KPIs; limited traceability for data and overrides.
 

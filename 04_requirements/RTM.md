@@ -14,9 +14,12 @@
 | FR-10 | Decision needs causal pilot and safeguards | US-09/10 | TC-10 treatment/control KPI and alert | Defined |
 | FR-11 | Safe continuity after issue | US-12 | TC-11 rollback to BAU and audit event | Defined |
 | FR-12 | Reproducibility and governance | US-04/11 | TC-12 versioned model/rule replay | Defined |
-| NFR-03 | Data protection | US-06/11 | TC-13 RBAC, masking, unauthorized access | Defined |
-| NFR-05 | Auditability | US-11 | TC-14 required audit fields present | Defined |
-| NFR-07 | Fair treatment monitoring | US-10 | TC-15 approved group slices and thresholds | Defined |
+| NFR-03 | Data protection | US-06/11 | TC-06 RBAC, masking, unauthorized access | Defined |
+| NFR-05 | Auditability | US-11 | TC-09 required audit fields present | Defined |
+| NFR-07 | Fair treatment monitoring | US-10 | TC-13 approved group slices and thresholds | Defined |
+| NFR-08 | Early warning on data and model health | US-10 | TC-14 stale schema and drift alert | Defined |
+
+NFR-01 (availability), NFR-02 (performance), NFR-04 (privacy) and NFR-06 (explainability) have no dedicated test case yet. Their targets need IT and Compliance input first.
 
 ## Recommendation traceability
 | Recommendation | Supporting evidence | Requirements |

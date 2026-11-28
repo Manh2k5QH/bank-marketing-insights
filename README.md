@@ -63,6 +63,16 @@ Python charts: [conversion by segment](02_data_analysis/artifacts/conversion_by_
 
 Compliance should approve consent, suppression, contact caps and stopping criteria before launch. Decide on expansion from the difference in subscription rate between assigned groups, together with the guardrail results.
 
+### Process: current and proposed
+
+![AS-IS process](images/diagram-as-is.png)
+
+*Assumed current process, to be validated with Telesales.*
+
+![TO-BE process](images/diagram-to-be.png)
+
+*Proposed process with eligibility gate, retry path and rollback.*
+
 ## 6. Known limitations
 
 - **Missing operational data:** no customer ID, call event history, eligibility status, control group, costs or deposit value.
