@@ -1,6 +1,6 @@
 # BA diagrams
 
-The diagrams distinguish implemented research evidence from an unimplemented operational proposal. They do not assert a bank’s current operating process. English labels use the report’s sage/charcoal design system.
+The diagrams distinguish implemented research evidence from an unimplemented operational proposal. They do not assert a bank’s current operating process. English labels use black text and connectors on white backgrounds. Images contain only diagram elements, without external notes or titles. Entity headers and fields are separated in the semantic model.
 
 | Diagram | Editable file | Preview |
 |---|---|---|
