@@ -1,0 +1,20 @@
+table DimMonth
+	lineageTag: ba86b99a-271a-4ae3-8fb6-000944eb467b
+
+	column MonthCode
+		dataType: string
+		lineageTag: 1fd06552-06fa-461c-ba21-2cf485e1fbb5
+		summarizeBy: none
+		sourceColumn: MonthCode
+		sortByColumn: MonthNo
+
+	column MonthNo
+		dataType: int64
+		lineageTag: 3096ca9b-4ead-4b4f-bab7-75096af412d8
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	partition DimMonth = m
+		mode: import
+		source = #table(type table [MonthCode=text, MonthNo=Int64.Type], {{"jan", 1}, {"feb", 2}, {"mar", 3}, {"apr", 4}, {"may", 5}, {"jun", 6}, {"jul", 7}, {"aug", 8}, {"sep", 9}, {"oct", 10}, {"nov", 11}, {"dec", 12}})
+

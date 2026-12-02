@@ -1,0 +1,20 @@
+table DimAttempt
+	lineageTag: 715ae9c3-38a1-4eeb-92d3-3354194eb4a7
+
+	column Band
+		dataType: string
+		lineageTag: 07d62787-79e0-44a8-9239-4e5baff1f9bb
+		summarizeBy: none
+		sourceColumn: Band
+		sortByColumn: BandOrder
+
+	column BandOrder
+		dataType: int64
+		lineageTag: b0ba8193-43d2-4404-935b-cb81e8871d08
+		summarizeBy: none
+		sourceColumn: BandOrder
+
+	partition DimAttempt = m
+		mode: import
+		source = #table(type table [Band=text, BandOrder=Int64.Type], {{"1",1},{"2",2},{"3",3},{"4-5",4},{"6+",5}})
+

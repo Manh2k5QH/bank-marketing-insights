@@ -1,0 +1,13 @@
+table DimOutcome
+	lineageTag: 323618b7-6532-4ab7-bc97-d8ae5e6dd333
+
+	column Outcome
+		dataType: string
+		lineageTag: 0d9196d9-d112-41e5-a204-8e5047b08331
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	partition DimOutcome = m
+		mode: import
+		source = Table.RenameColumns(Table.Distinct(Table.SelectColumns(FactCampaign, {"poutcome"})), {{"poutcome", "Outcome"}})
+

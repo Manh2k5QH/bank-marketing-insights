@@ -1,0 +1,73 @@
+table ModelBenchmark
+	lineageTag: 40458573-7ecc-4d75-a11e-af04e7a32219
+
+	column model
+		dataType: string
+		lineageTag: a84ea6ee-70d3-4e7c-ab78-c36c5dc8255f
+		summarizeBy: none
+		sourceColumn: model
+
+	column roc_auc
+		dataType: double
+		lineageTag: aea2111a-ab1b-4ee4-8ca0-eb45f38be37c
+		summarizeBy: none
+		sourceColumn: roc_auc
+
+	column pr_auc
+		dataType: double
+		lineageTag: 91342c1e-9326-4d78-9e9a-03ba64415d78
+		summarizeBy: none
+		sourceColumn: pr_auc
+
+	column holdout_rate
+		dataType: double
+		lineageTag: b9b304fb-9f72-472f-a002-1a8c6ec8f065
+		summarizeBy: none
+		sourceColumn: holdout_rate
+
+	column top_k
+		dataType: double
+		formatString: 0%
+		lineageTag: 3fa5b98e-512e-4e0b-ae8f-ff95a723751a
+		summarizeBy: none
+		sourceColumn: top_k
+
+	column selected_records
+		dataType: int64
+		lineageTag: dfd1c6b0-dbb7-4867-84ca-ab8bafedb614
+		summarizeBy: none
+		sourceColumn: selected_records
+
+	column precision
+		dataType: double
+		lineageTag: 64e65ffb-5a67-4ad2-99e5-3a1123c369d9
+		summarizeBy: none
+		sourceColumn: precision
+
+	column capture
+		dataType: double
+		lineageTag: 1b2f7231-27d0-402b-bb0d-0af25b835df4
+		summarizeBy: none
+		sourceColumn: capture
+
+	column lift
+		dataType: double
+		lineageTag: a56a68b0-4a5e-4f17-84e5-dcccaf79f8d8
+		summarizeBy: none
+		sourceColumn: lift
+
+	column 'Model label' = SWITCH(ModelBenchmark[model], "logistic_regression", "Logistic Regression", "gradient_boosting", "Gradient Boosting", ModelBenchmark[model])
+		dataType: string
+		lineageTag: b091ddc5-51a6-4e8c-8c25-6b92238f23ca
+		summarizeBy: none
+
+	partition ModelBenchmark = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(PortfolioRoot & "/03_model_and_value/artifacts/model_comparison.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"model", type text}, {"roc_auc", type number}, {"pr_auc", type number}, {"holdout_rate", type number}, {"top_k", type number}, {"selected_records", Int64.Type}, {"precision", type number}, {"capture", type number}, {"lift", type number}}, "en-US")
+				in
+				    Typed
+

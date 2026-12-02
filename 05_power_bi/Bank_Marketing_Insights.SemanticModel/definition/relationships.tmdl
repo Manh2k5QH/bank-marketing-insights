@@ -1,0 +1,12 @@
+relationship 3ada4c0b-833f-5bae-91c0-ebb5a707dba1
+	fromColumn: FactCampaign.month
+	toColumn: DimMonth.MonthCode
+
+relationship 3aeedbc4-93cb-58a2-9e5b-43f2fddfdb25
+	fromColumn: FactCampaign.poutcome
+	toColumn: DimOutcome.Outcome
+
+relationship 9da003cf-6d46-5b37-b40e-98d375d38831
+	fromColumn: FactCampaign.campaign_bin
+	toColumn: DimAttempt.Band
+

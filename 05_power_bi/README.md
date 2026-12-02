@@ -1,20 +1,44 @@
 # Campaign Insights
 
-Open **Bank_Marketing_Insights.pbix** in Power BI Desktop. This is the sage and charcoal revision based on the supplied dashboard reference.
+Open [Bank_Marketing_Insights.pbix](Bank_Marketing_Insights.pbix) in Power BI Desktop. The report follows the supplied sage and charcoal reference, with original icons and three KPIs per page.
 
-## Pages
-- **Campaign overview** shows source records, subscriptions, conversion, prior campaign outcomes, outcome mix and pooled month-of-year patterns.
-- **Prioritization** shows selected records, precision, lift and capture on the chronological holdout. KPI defaults use Logistic Regression at top 30%.
-- **Data quality** shows unknown contact channel and education rates, source composition and month-of-year patterns.
+## Pages and controls
 
-## Navigation and filtering
-The left rail contains original home, ranking and data-quality icons. They are native Power BI page-navigation action buttons. Power BI Desktop edit mode requires **Ctrl+click**. Published reading mode uses a normal click. Use the top dropdowns to filter each page. A month represents month-of-year across the source.
+| Page | Purpose |
+|---|---|
+| Campaign overview | Historical subscriptions, prior outcomes and pooled month-of-year patterns |
+| Prioritization | Offline ranking precision, lift and capture at fixed selection capacity |
+| Data quality | Unknown channel/education and source composition |
 
-## Model
-The import model has five tables and three active, one-way, one-to-many relationships from DimMonth, DimOutcome and DimAttempt to FactCampaign. ModelBenchmark is disconnected. The model includes 27 measures, including English-formatted KPI display measures. See sage_measures.dax.
+The left rail uses native page-navigation action buttons. Use **Ctrl+click in Desktop edit mode** and one click in reading mode. Tooltips name the destinations. Dropdowns filter each page. Historical filters do not alter the disconnected model benchmark.
 
-## Editable source
-Bank_Marketing_Insights.pbip and its Report/SemanticModel folders contain the editable project. The report definition includes the original icon resources. Refresh on another machine requires updating File.Contents paths in Power Query.
+With both ranking slicers at **All**, cards default to **Logistic Regression / top 30%**. A single model or share overrides its default. Ambiguous multi-selection returns blank cards; curves can still compare selected series.
+
+## Refresh on another computer
+
+1. Keep the repository folder structure intact.
+2. Open **Transform data → Edit parameters**.
+3. Set **PortfolioRoot** to your repository folder, without a trailing slash.
+4. Apply changes and refresh.
+
+Power Query reads the exported fact and benchmark CSVs relative to this parameter. Dimensions require no external files. The saved PBIX contains imported data for viewing before changing the refresh path.
+
+## Semantic model
+
+Five import tables and three active single-direction 1:* relationships:
+
+| Dimension | Fact key |
+|---|---|
+| DimMonth[MonthCode] | FactCampaign[month] |
+| DimOutcome[Outcome] | FactCampaign[poutcome] |
+| DimAttempt[Band] | FactCampaign[campaign_bin] |
+
+ModelBenchmark is disconnected, one row per model × selection share. row_id is a snapshot index, not a customer ID. Month/day lack year; month charts pool the source and are not dated trends.
+
+All 27 implemented measures are exported verbatim in [sage_measures.dax](sage_measures.dax). Numeric measures drive charts; English-formatted display measures drive cards. Friendly calculated columns label outcomes and models.
+
+[Editable PBIP](Bank_Marketing_Insights.pbip) · [implementation guide](../06_summary/power_bi_implementation.md) · [design rules](report_design.md) · [handoff](../06_summary/dashboard_handoff.md).
 
 ## Evidence and limits
-Reference totals are 45,211 source records and 5,289 subscriptions (11.70%). Logistic Regression at top 30% selects 4,069 holdout records with 45.66% precision and 1.80x lift. The source does not include consent, costs, customer IDs or a randomized control. Offline ranking metrics do not establish incremental business impact.
+
+45,211 records; 5,289 subscriptions (11.70%). LR at top 30% selects 4,069 holdout records with precision 45.66%, capture 53.87% and lift 1.80x against that holdout’s 25.43% rate. These metrics establish offline ranking enrichment, not incremental conversions or savings. Consent, costs, customer IDs and randomized controls are absent.

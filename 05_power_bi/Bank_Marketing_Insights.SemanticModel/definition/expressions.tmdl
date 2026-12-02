@@ -1,0 +1,5 @@
+expression PortfolioRoot = "C:/Project/Project 3/github-release/bank-marketing-insights" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d278f8b1-2723-4ed7-b5b1-9b80fd4a1e85
+
+	annotation PBI_ResultType = Text
+

@@ -1,1 +1,334 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json","name":"sage00000000000059","position":{"x":132,"y":506,"z":59,"height":151,"width":1104,"tabOrder":59},"visual":{"visualType":"lineChart","query":{"queryState":{"Category":{"projections":[{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"DimMonth"}},"Property":"MonthCode"}},"queryRef":"DimMonth.MonthCode","nativeQueryRef":"MonthCode","active":true}]},"Tooltips":{"projections":[{"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"FactCampaign"}},"Property":"Records"}},"queryRef":"FactCampaign.Records","nativeQueryRef":"Records"},{"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"FactCampaign"}},"Property":"Subscriptions"}},"queryRef":"FactCampaign.Subscriptions","nativeQueryRef":"Subscriptions"}]},"Y":{"projections":[{"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"FactCampaign"}},"Property":"Subscription Rate"}},"queryRef":"FactCampaign.Subscription Rate","nativeQueryRef":"Subscription Rate"},{"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"FactCampaign"}},"Property":"Portfolio Rate"}},"queryRef":"FactCampaign.Portfolio Rate","nativeQueryRef":"Portfolio Rate"}]}}},"objects":{"categoryAxis":[{"properties":{"fontSize":{"expr":{"Literal":{"Value":"12D"}}},"showAxisTitle":{"expr":{"Literal":{"Value":"false"}}}}}],"valueAxis":[{"properties":{"fontSize":{"expr":{"Literal":{"Value":"12D"}}},"showAxisTitle":{"expr":{"Literal":{"Value":"false"}}}}}],"labels":[{"properties":{"show":{"expr":{"Literal":{"Value":"false"}}},"fontSize":{"expr":{"Literal":{"Value":"12D"}}}}}],"legend":[{"properties":{"show":{"expr":{"Literal":{"Value":"true"}}},"fontSize":{"expr":{"Literal":{"Value":"11D"}}}}}]},"visualContainerObjects":{"title":[{"properties":{"show":{"expr":{"Literal":{"Value":"true"}}},"text":{"expr":{"Literal":{"Value":"'CONVERSION BY MONTH OF YEAR'"}}},"fontSize":{"expr":{"Literal":{"Value":"14D"}}},"fontColor":{"solid":{"color":{"expr":{"Literal":{"Value":"'#282424'"}}}}}}}],"background":[{"properties":{"show":{"expr":{"Literal":{"Value":"true"}}},"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#FFFFFF'"}}}}},"transparency":{"expr":{"Literal":{"Value":"0D"}}}}}],"border":[{"properties":{"show":{"expr":{"Literal":{"Value":"true"}}},"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#FFFFFF'"}}}}},"radius":{"expr":{"Literal":{"Value":"12D"}}}}}],"padding":[{"properties":{"top":{"expr":{"Literal":{"Value":"10D"}}},"bottom":{"expr":{"Literal":{"Value":"10D"}}},"left":{"expr":{"Literal":{"Value":"10D"}}},"right":{"expr":{"Literal":{"Value":"10D"}}}}}]}}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "sage00000000000059",
+  "position": {
+    "x": 132,
+    "y": 506,
+    "z": 59,
+    "height": 175,
+    "width": 1104,
+    "tabOrder": 59
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMonth"
+                    }
+                  },
+                  "Property": "MonthCode"
+                }
+              },
+              "queryRef": "DimMonth.MonthCode",
+              "nativeQueryRef": "MonthCode",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "Records"
+                }
+              },
+              "queryRef": "FactCampaign.Records",
+              "nativeQueryRef": "Records"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "Subscriptions"
+                }
+              },
+              "queryRef": "FactCampaign.Subscriptions",
+              "nativeQueryRef": "Subscriptions"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "Subscription Rate"
+                }
+              },
+              "queryRef": "FactCampaign.Subscription Rate",
+              "nativeQueryRef": "Subscription Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "Portfolio Rate"
+                }
+              },
+              "queryRef": "FactCampaign.Portfolio Rate",
+              "nativeQueryRef": "Portfolio Rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CONVERSION BY MONTH OF YEAR'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#282424'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

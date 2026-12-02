@@ -26,19 +26,19 @@ Benchmark Selected = IF(COUNTROWS(ModelBenchmark) = 1, SELECTEDVALUE(ModelBenchm
 
 Holdout Rate = SELECTEDVALUE(ModelBenchmark[holdout_rate])
 
-Card Selected = VAR M = IF(ISFILTERED(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), "logistic_regression")
+Card Selected = VAR M = IF(HASONEVALUE(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), IF(NOT ISFILTERED(ModelBenchmark[model]) && NOT ISFILTERED(ModelBenchmark[Model label]), "logistic_regression"))
 VAR K = IF(ISFILTERED(ModelBenchmark[top_k]), SELECTEDVALUE(ModelBenchmark[top_k]), 0.3)
 RETURN IF(NOT ISBLANK(M) && NOT ISBLANK(K), CALCULATE(MAX(ModelBenchmark[selected_records]), REMOVEFILTERS(ModelBenchmark), ModelBenchmark[model] = M, ModelBenchmark[top_k] = K))
 
-Card Precision = VAR M = IF(ISFILTERED(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), "logistic_regression")
+Card Precision = VAR M = IF(HASONEVALUE(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), IF(NOT ISFILTERED(ModelBenchmark[model]) && NOT ISFILTERED(ModelBenchmark[Model label]), "logistic_regression"))
 VAR K = IF(ISFILTERED(ModelBenchmark[top_k]), SELECTEDVALUE(ModelBenchmark[top_k]), 0.3)
 RETURN IF(NOT ISBLANK(M) && NOT ISBLANK(K), CALCULATE(MAX(ModelBenchmark[precision]), REMOVEFILTERS(ModelBenchmark), ModelBenchmark[model] = M, ModelBenchmark[top_k] = K))
 
-Card Lift = VAR M = IF(ISFILTERED(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), "logistic_regression")
+Card Lift = VAR M = IF(HASONEVALUE(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), IF(NOT ISFILTERED(ModelBenchmark[model]) && NOT ISFILTERED(ModelBenchmark[Model label]), "logistic_regression"))
 VAR K = IF(ISFILTERED(ModelBenchmark[top_k]), SELECTEDVALUE(ModelBenchmark[top_k]), 0.3)
 RETURN IF(NOT ISBLANK(M) && NOT ISBLANK(K), CALCULATE(MAX(ModelBenchmark[lift]), REMOVEFILTERS(ModelBenchmark), ModelBenchmark[model] = M, ModelBenchmark[top_k] = K))
 
-Captured outcomes = VAR M = IF(ISFILTERED(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), "logistic_regression")
+Captured outcomes = VAR M = IF(HASONEVALUE(ModelBenchmark[model]), SELECTEDVALUE(ModelBenchmark[model]), IF(NOT ISFILTERED(ModelBenchmark[model]) && NOT ISFILTERED(ModelBenchmark[Model label]), "logistic_regression"))
 VAR K = IF(ISFILTERED(ModelBenchmark[top_k]), SELECTEDVALUE(ModelBenchmark[top_k]), 0.3)
 RETURN IF(NOT ISBLANK(M) && NOT ISBLANK(K), CALCULATE(MAX(ModelBenchmark[capture]), REMOVEFILTERS(ModelBenchmark), ModelBenchmark[model] = M, ModelBenchmark[top_k] = K))
 
