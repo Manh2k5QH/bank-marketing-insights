@@ -1,12 +1,15 @@
-# Process diagram source
+# BA diagrams
 
-Open `bank_telemarketing_process.drawio` in [diagrams.net](https://app.diagrams.net/) or import it into Lucidchart.
+The diagrams distinguish implemented research evidence from an unimplemented operational proposal. They do not assert a bank’s current operating process. English labels use the report’s sage/charcoal design system.
 
-It contains two diagrams:
+| Diagram | Editable file | Preview |
+|---|---|---|
+| Implemented research workflow | [Process file](bank_telemarketing_process.drawio) | [SVG](research.svg) |
+| Proposed pre-dial controls | [Process file](bank_telemarketing_process.drawio) | [SVG](contact.svg) |
+| Implemented semantic model | [Analysis file](analysis_delivery.drawio) | [SVG](semantic.svg) |
+| Ordered validation | [Analysis file](analysis_delivery.drawio) | [SVG](validation.svg) |
+| Proposed controlled pilot | [Analysis file](analysis_delivery.drawio) | [SVG](pilot.svg) |
 
-- **AS-IS Process:** campaign list → CRM queue → manual priority → call → outcome capture → after-campaign review.
-- **TO-BE Process:** eligibility gate → pre-call feature snapshot → score/reason codes → capacity-aware queue → agent outcome capture → monitoring → pilot review.
+SQL and Python independently read the original CSV. Three dimensions filter FactCampaign; ModelBenchmark is disconnected. The source has no stable customer ID, full date, consent or cost data. CRM controls and pilot steps are requirements, not deployed capabilities.
 
-The TO-BE diagram is intentionally aligned to FR-01–FR-12 and the business rules catalogue. Export a PNG/PDF for the portfolio after styling and stakeholder review.
-
-Open [analysis_delivery.drawio](analysis_delivery.drawio) in diagrams.net for the BA decision flow, Power BI relationships and pilot decision gates. Validate the AS-IS assumptions with Telesales before adopting the TO-BE design.
+Open either .drawio file in diagrams.net and choose its page. SVGs are static previews of the same content. Business rules and acceptance details remain in the [BRD](../BRD.md), [rules](../business_rules.md) and [UAT registry](../RTM_test_cases_and_UAT.md).

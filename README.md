@@ -1,47 +1,59 @@
-# Bank Telemarketing Optimization
+# Bank Marketing Insights
 
-## 1. Câu hỏi kinh doanh
+A business analysis and analytics portfolio using the real [UCI Bank Marketing dataset](https://archive.ics.uci.edu/dataset/222/bank+marketing). The question: which historical records would a ranking model prioritize when calling capacity is limited, and what evidence would be needed before testing that approach operationally?
 
-Với năng lực gọi có hạn, đội Telesales nên ưu tiên hồ sơ nào để cải thiện kết quả mở tiền gửi kỳ hạn? Sales Director dùng phân tích để quyết định có nên thử nghiệm hàng đợi ưu tiên. Compliance dùng bộ yêu cầu để kiểm soát điều kiện liên hệ và tiêu chí dừng.
+The delivered evidence covers SQL analysis, Python modeling, Power BI source artifacts and a traceable BA dossier. CRM integration and a live pilot remain proposed.
 
-## 2. Nguồn dữ liệu
+## Evidence at a glance
 
-Một tệp [UCI Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), phiên bản `bank-full.csv`, gồm **45.211 bản ghi, 16 biến đầu vào và nhãn y**. UCI mô tả tệp theo thứ tự ngày. Tệp có tháng và ngày trong tháng của lần liên hệ gần nhất, nên không xác định được năm hoặc khoảng thời gian chính xác từ bản trích xuất. UCI công bố bộ dữ liệu theo CC BY 4.0.
+| Population / metric | Verified analytical result |
+|---|---:|
+| Whole source | 45,211 records; 5,289 positive outcomes (11.70%) |
+| Logistic Regression ordered holdout | Final 13,564 source records; positive rate 25.43% |
+| Top 30% of that holdout | 4,069 selected records |
+| Precision / capture | 45.66% / 53.87% |
+| Lift against the same holdout baseline | 1.80x |
 
-## 3. Xử lý và phương pháp
+A record is a source observation, not a verified unique customer. The 11.70% whole-source rate is the descriptive baseline; the 25.43% holdout rate is the ranking baseline. Offline lift does not establish incremental campaign impact.
 
-- Đối soát tổng dòng và kết quả đăng ký bằng DuckDB và CSV. Giữ `unknown` như một giá trị được ghi nhận. Một dòng là một bản ghi nguồn. `row_id` là chỉ mục trong snapshot.
-- Phân tích tỷ lệ cùng cỡ mẫu theo kết quả chiến dịch trước và số lượt liên hệ ghi nhận, dùng toàn bộ 45.211 dòng.
-- Đánh giá Logistic Regression và Gradient Boosting trên 30% dòng cuối, huấn luyện trên 70% đầu. Bỏ `duration`, `campaign`, `contact`, `day`, `month` khỏi predictors vì dữ liệu ghi nhận trạng thái của lần liên hệ cuối. Các trường còn lại cần hợp đồng snapshot trước khi triển khai CRM.
+## Method and data flow
 
-## 4. Kết quả chính
+The source is `data/bank-full.csv`. SQL and Python are **independent CSV consumers**: DuckDB reads the raw CSV for staging, QA and KPI views; Python reads the same CSV directly for analysis, model fitting and exported report inputs. Python does not consume the SQL views. Power BI imports the Python-generated fact and model-comparison CSVs; the benchmark table remains separate from historical filters.
 
-1. **5.289/45.211 (11,70%)** bản ghi có đăng ký. Đây là mốc toàn mẫu cho các biểu đồ mô tả.
-2. Nhóm từng có kết quả `success` đạt **64,73% (978/1.511)** so với **9,16% (3.386/36.959)** ở nhóm `unknown`. Đây là tín hiệu để kiểm tra chất lượng lịch sử CRM.
-3. Nhóm ghi nhận một lượt liên hệ đạt **14,60%** trên 17.544 dòng, còn nhóm 6+ đạt **5,81%** trên 4.355 dòng. Khác biệt có thể do cách chọn hồ sơ để gọi lại.
-4. Logistic Regression trên holdout chọn **4.069/13.564** dòng ở top 30%, đạt **45,66% precision**, **53,87% capture**, **1,80× lift** so với tỷ lệ holdout **25,43%**.
+Training uses the first 70% of source rows; evaluation uses the final 30% in original order. This is an ordered holdout, not a reconstructed calendar split. Python verifies the source checksum. Reproduction depends on identical input bytes/order, split, preprocessing, code and package versions; score ties retain original holdout position.
 
-![Tỷ lệ đăng ký theo phân khúc](02_data_analysis/artifacts/conversion_by_segment.png)
+The predictor contract excludes `duration`, `campaign`, `contact`, `day` and `month`. The target `y` and derived labels stay separate from predictors. Profile and prior-campaign fields are offline proxies; production use still requires timestamped feature provenance. `unknown` remains an observed category.
 
-[Phân bố kết quả](02_data_analysis/artifacts/campaign_outcomes.png) · [Lift và capture theo công suất](02_data_analysis/artifacts/topk_lift_capture.png) · [Đặc tả Power BI](06_summary/power_bi_implementation.md). Hai biểu đồ phân tích và biểu đồ benchmark là bản xem trước. [Mở report Power BI (.pbix)](05_power_bi/Bank_Marketing_Insights.pbix) · [Hướng dẫn report và model](05_power_bi/README.md).
+## Review the work
 
-## 5. Đề xuất hành động
+- [Executive decision brief](06_summary/executive_one_pager.md) and [application fit for SETA FP&A](06_summary/application_fit.md).
+- [SQL and QA runbook](02_data_analysis/sql/README.md), [KPI definitions](02_data_analysis/data_analysis_and_kpi.md), [model method and pilot design](03_model_and_value/model_and_value.md) and [model runbook](03_model_and_value/README.md).
+- [Power BI report (.pbix)](05_power_bi/Bank_Marketing_Insights.pbix), [editable project (.pbip)](05_power_bi/Bank_Marketing_Insights.pbip) and [report guide](05_power_bi/README.md).
+- [Context and stakeholders](01_context_and_stakeholders/context_and_process.md), [BRD](04_requirements/BRD.md), [business rules](04_requirements/business_rules.md), [stories](04_requirements/user_stories.md), [RTM](04_requirements/RTM.md) and [17-case test registry](04_requirements/RTM_test_cases_and_UAT.md).
+- [Editable BA diagrams and previews](04_requirements/process_diagrams/README.md): implemented research flow, semantic model, ordered validation, proposed pre-dial controls and pilot design.
+- [Review status](06_summary/portfolio_review.md) and [risks and decisions](06_summary/risk_and_decisions.md).
 
-Telesales và Analytics nên thử nghiệm ngẫu nhiên BAU và xếp hạng, phân bổ năng lực gọi tương đương và chọn công suất theo staffing. Compliance phải duyệt consent, suppression, contact cap và tiêu chí dừng trước khi chạy. Sales xem xét mở rộng dựa trên chênh lệch tỷ lệ đăng ký theo nhóm được phân bổ và kết quả guardrail.
+## Report and workflow previews
 
-## 6. Hạn chế
+![Campaign overview](images/dashboard-overview.png)
 
-Thiếu mã khách hàng, lịch sử sự kiện gọi, trạng thái đủ điều kiện, nhóm đối chứng, chi phí và giá trị tiền gửi. Dữ liệu không cho phép đếm khách hàng duy nhất, đo tỷ lệ kết nối, dựng chuỗi thời gian đầy đủ hay kết luận ROI. Hiệu quả offline là khả năng xếp hạng trên mẫu holdout lịch sử.
+[Prioritization](images/dashboard-prioritization.png) · [Data quality](images/dashboard-data-quality.png) · [Power BI refresh and navigation](05_power_bi/README.md)
 
-## Hồ sơ bàn giao
+![Implemented research workflow](04_requirements/process_diagrams/research.svg)
 
-- [Bối cảnh và stakeholder](01_context_and_stakeholders/context_and_process.md) · [BRD](04_requirements/BRD.md) · [User stories](04_requirements/user_stories.md) · [RTM](04_requirements/RTM.md) · [UAT](04_requirements/RTM_test_cases_and_UAT.md)
-- [Sơ đồ AS-IS/TO-BE](04_requirements/process_diagrams/bank_telemarketing_process.drawio) · [Luồng BA, ERD và pilot](04_requirements/process_diagrams/analysis_delivery.drawio)
-- [KPI](02_data_analysis/data_analysis_and_kpi.md) · [DuckDB](02_data_analysis/sql/README.md) · [Mô hình và pilot](03_model_and_value/model_and_value.md) · [Nhật ký rà soát](06_summary/portfolio_review.md)
+The report uses a single **PortfolioRoot** source parameter, self-contained dimensions and native icon navigation. The source has been cleaned of 21 duplicate visual layers. Read the [handoff](06_summary/dashboard_handoff.md) for executed checks and remaining stakeholder UAT.
 
-## Chạy lại
+The fixed four-window stress check finds top-30% lift from **1.26x to 1.78x** and positive rates from **6.16% to 39.34%**. This variation limits any claim that the primary holdout will generalize. [Window results and interpretation](03_model_and_value/model_and_value.md).
 
-Từ thư mục dự án với Python và các phiên bản trong `requirements.txt`.
+## Decision and limits
+
+Request approval for a **data-readiness review and pre-registered pilot design**. Confirm production identifiers, consent/suppression, feature timestamps, cross-campaign caps and outcome attribution; then register assignment, equal capacity, denominators, sample size, uncertainty, guardrails and stopping rules before any pilot execution. Production readiness is not established.
+
+The source lacks verified customer IDs, live eligibility, event-level call logs, randomized control, costs and deposit value. It cannot support unique-customer counts, reconstructed full dates, causal uplift or financial returns. CRM tests remain Defined / Not Executed; portfolio analytical reconciliation does not constitute Desktop or business sign-off. No synthetic data, financial assumptions or finance workbook is included.
+
+## Reproduce the Python outputs
+
+From the repository root, with Python and the dependencies in `requirements.txt`:
 
 ```shell
 python -m pip install -r requirements.txt
@@ -49,3 +61,4 @@ python scripts/build_portfolio.py --input data/bank-full.csv --output 02_data_an
 python 03_model_and_value/run_models.py --input data/bank-full.csv --output 03_model_and_value/artifacts
 ```
 
+Run DuckDB separately using the [SQL runbook](02_data_analysis/sql/README.md). Preserve the original source order and record runtime/package versions with each run. Run `python scripts/verify_analysis.py --models --sql` for source, numerical and SQL regression checks. Native Power BI interaction checks are recorded separately.

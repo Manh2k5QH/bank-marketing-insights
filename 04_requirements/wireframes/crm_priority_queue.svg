@@ -1,22 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820">
-  <style>
-    .title{font:700 24px Arial;fill:#17212b}.label{font:600 14px Arial;fill:#17212b}.small{font:12px Arial;fill:#52606d}.muted{fill:#f4f7fa;stroke:#9fb3c8}.blue{fill:#e6f0f7;stroke:#2a6f97}.green{fill:#e8f5ee;stroke:#2d8a5b}.warning{fill:#fff4df;stroke:#c47f17}.button{fill:#2a6f97;stroke:#2a6f97}.buttonText{font:600 13px Arial;fill:#fff}.line{stroke:#d8e0e8;stroke-width:1}
-  </style>
-  <rect width="1440" height="820" fill="#fff"/>
-  <text x="50" y="48" class="title">CRM Priority Queue — MVP Wireframe</text>
-  <text x="50" y="75" class="small">Figma-ready reference: recreate as components and connect interactions during design review.</text>
-  <rect x="50" y="105" width="1340" height="66" rx="8" class="muted"/>
-  <text x="75" y="130" class="small">CAMPAIGN</text><text x="75" y="153" class="label">Term Deposit — Pilot</text>
-  <text x="330" y="130" class="small">DATE</text><text x="330" y="153" class="label">23 Nov 2026</text>
-  <text x="535" y="130" class="small">ELIGIBLE</text><text x="535" y="153" class="label">12,450</text>
-  <text x="700" y="130" class="small">SUPPRESSED</text><text x="700" y="153" class="label">1,130</text>
-  <text x="900" y="130" class="small">QUEUE</text><text x="900" y="153" class="label">3,735</text>
-  <text x="1070" y="130" class="small">CAPACITY</text><text x="1070" y="153" class="label">82%</text>
-  <rect x="1240" y="123" width="115" height="32" rx="6" class="button"/><text x="1270" y="144" class="buttonText">Refresh</text>
-  <rect x="50" y="195" width="1340" height="58" rx="8" class="muted"/>
-  <text x="75" y="229" class="small">Priority ▾</text><text x="250" y="229" class="small">Agent ▾</text><text x="400" y="229" class="small">Next action ▾</text><text x="620" y="229" class="small">Search customer reference</text><line x1="820" y1="229" x2="1100" y2="229" class="line"/>
-  <rect x="50" y="278" width="1340" height="54" class="blue"/><text x="75" y="311" class="label">Rank</text><text x="170" y="311" class="label">Customer reference</text><text x="430" y="311" class="label">Priority</text><text x="650" y="311" class="label">Reason codes</text><text x="1010" y="311" class="label">Next action</text>
-  <g class="small"><text x="75" y="370">1</text><text x="170" y="370">masked-01842</text><text x="430" y="370">HIGH · 0.82</text><text x="650" y="370">Prior outcome · Contact history</text><text x="1010" y="370">Open</text><text x="75" y="430">2</text><text x="170" y="430">masked-04419</text><text x="430" y="430">HIGH · 0.79</text><text x="650" y="430">Campaign signal · Channel</text><text x="1010" y="430">Open</text><text x="75" y="490">3</text><text x="170" y="490">masked-09211</text><text x="430" y="490">MED · 0.66</text><text x="650" y="490">Contact history</text><text x="1010" y="490">Open</text></g>
-  <line x1="50" y1="400" x2="1390" y2="400" class="line"/><line x1="50" y1="460" x2="1390" y2="460" class="line"/><line x1="50" y1="520" x2="1390" y2="520" class="line"/>
-  <rect x="50" y="580" width="1340" height="175" rx="8" class="muted"/><text x="75" y="615" class="label">Control notes</text><text x="75" y="644" class="small">• Do not display raw customer identifiers in portfolio screenshots.</text><text x="75" y="670" class="small">• Reason codes must be based on permitted pre-call features.</text><text x="75" y="696" class="small">• Suppression, consent, and frequency hard stops are applied before ranking.</text><text x="75" y="722" class="small">• Overrides require an authorized user, reason, before/after values, and audit timestamp.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" role="img" aria-labelledby="title desc">
+<title id="title">Proposed CRM priority queue: no operational data</title>
+<desc id="desc">Static wireframe of a future supervisor queue. No customer rows, scores, dates or capacity metrics are fabricated.</desc>
+<style>.title{font:600 28px Segoe UI,Arial;fill:#282424}.label{font:600 17px Segoe UI,Arial;fill:#282424}.body{font:16px Segoe UI,Arial;fill:#52645f}.muted{fill:#f8f7f4;stroke:#bcc7c2}.head{fill:#e1edea;stroke:#bcc7c2}.line{stroke:#bcc7c2}</style>
+<rect width="1440" height="820" fill="#fff"/>
+<text x="50" y="50" class="title">Proposed CRM priority queue</text>
+<text x="50" y="82" class="body">Static requirements wireframe. CRM integration is not implemented; the UCI source cannot populate this queue.</text>
+<rect x="50" y="112" width="1340" height="96" rx="6" class="muted"/>
+<text x="75" y="146" class="body">Campaign</text><text x="75" y="180" class="label">Awaiting approved source</text>
+<text x="335" y="146" class="body">Last updated</text><text x="335" y="180" class="label">Not connected</text>
+<text x="595" y="146" class="body">Eligible</text><text x="595" y="180" class="label">Unavailable</text>
+<text x="855" y="146" class="body">Suppressed</text><text x="855" y="180" class="label">Unavailable</text>
+<text x="1115" y="146" class="body">Queue / capacity</text><text x="1115" y="180" class="label">Unavailable</text>
+<rect x="50" y="236" width="1340" height="58" rx="6" class="muted"/>
+<text x="75" y="272" class="body">Priority: unavailable</text><text x="365" y="272" class="body">Agent: unavailable</text><text x="680" y="272" class="body">Next action: unavailable</text>
+<rect x="50" y="322" width="1340" height="54" class="head"/>
+<text x="75" y="356" class="label">Rank</text><text x="190" y="356" class="label">Customer reference</text><text x="480" y="356" class="label">Priority</text><text x="690" y="356" class="label">Permitted reasons</text><text x="1100" y="356" class="label">Next action</text>
+<rect x="50" y="376" width="1340" height="184" fill="#fff" stroke="#bcc7c2"/>
+<text x="720" y="436" text-anchor="middle" class="title">No operational queue loaded</text>
+<text x="720" y="478" text-anchor="middle" class="body">Connect approved CRM identities, timestamped features and current eligibility before creating a queue.</text>
+<text x="720" y="512" text-anchor="middle" class="body">Missing or stale consent, suppression or contact-cap status must block contact.</text>
+<rect x="50" y="594" width="1340" height="174" rx="6" class="muted"/>
+<text x="75" y="628" class="label">Required behavior before implementation acceptance</text>
+<text x="75" y="660" class="body">Reserve one customer atomically across agents; recheck eligibility immediately before dialing.</text>
+<text x="75" y="694" class="body">Persist opt-out events durably and idempotently; keep complaint and callback workflows auditable.</text>
+<text x="75" y="728" class="body">An authorized override requires a reason and audit history, and cannot bypass a hard stop.</text>
 </svg>

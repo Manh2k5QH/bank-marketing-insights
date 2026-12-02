@@ -1,29 +1,37 @@
-# Executive One-Pager
+# Executive Decision Brief
 
-## Decision requested
-Approve a controlled pilot of pre-call customer prioritization for term-deposit telemarketing, subject to Compliance approval, data eligibility checks and a randomized business-as-usual control.
-
-## Why now
-The supplied campaign data contains 45,211 observations with an 11.70% overall conversion rate. The current problem is not only prediction; it is allocating limited agent capacity while protecting customers and creating an auditable decision trail.
+**Decision requested:** approve a data-readiness review and pre-registered pilot design for term-deposit call prioritization. Pilot execution needs a separate approval after data, safeguards and measurement gates are met. This dossier does not establish production readiness.
 
 ## Evidence
-- Prior campaign success segment: 64.73% conversion vs 9.16% for unknown prior outcome.
-- First contact in campaign: 14.60% vs 5.81% for 6+ contacts.
-- Offline Logistic Regression benchmark, evaluated on the last 30% of source rows: top 30% precision 45.66%, capture 53.87%, lift 1.80x against the 25.43% holdout rate.
 
-## Recommended MVP
-1. Eligibility and suppression gate.
-2. Pre-call feature snapshot and leakage control.
-3. Score + priority band + reason codes + version/timestamp.
-4. Capacity-aware queue.
-5. Outcome/opt-out/complaint capture.
-6. KPI, fairness, drift and rollback monitoring.
+The real UCI `bank-full.csv` contains **45,211 records and 5,289 positive outcomes (11.70%)**. Records cannot be equated with unique customers.
 
-## Success / guardrails
-Primary: treatment conversion vs randomized control. Secondary: calls per conversion and agent productivity. Guardrails: opt-out, complaint, hard-stop violations, fairness slices, data freshness and override rate.
+Logistic Regression trains on the first 70% of source rows and evaluates on the final **13,564 records**, whose positive rate is **25.43%**. Selecting the top 30% yields **4,069 records**, **45.66% precision**, **53.87% capture** and **1.80x lift against that same holdout baseline**. These are historical ranking results, not incremental pilot impact. The source order does not provide a complete calendar.
 
-## What is not claimed
-The offline result is not a guaranteed uplift, not an ROI calculation and not evidence for current Vietnamese banking customers. Cost, value, consent and legal requirements require stakeholder validation.
+SQL and Python independently read the original CSV. SQL provides QA and KPI views; Python directly produces analysis/model outputs for Power BI. There is no SQL-to-Python production pipeline.
 
-## Traceability
-See [BRD](../04_requirements/BRD.md), [User Stories](../04_requirements/user_stories.md), [RTM](../04_requirements/RTM.md) and [Risk Log](risk_and_decisions.md).
+The fixed four-window stress check gives top-30% lift of 1.26x–1.78x, with cohort positive rates of 6.16%–39.34%. This instability is a reason to request data readiness and validation, rather than operational deployment.
+
+## Options and decision owner
+
+| Option | What it establishes | Current disposition |
+|---|---|---|
+| Continue descriptive reporting | Historical segment evidence | Supported by this portfolio |
+| Validate operational inputs and register a pilot design | Feasibility, controls and measurement before execution | Recommended next decision |
+| Deploy ranking or claim campaign savings | Operational or financial impact | Not supported by the supplied data |
+
+Proposed decision owner: Sales Director, with Data, IT and Compliance gate owners. No actual stakeholder approval is recorded.
+
+## Conditions before pilot execution
+
+- Confirm production identity, timestamped feature availability, current consent/suppression and cross-campaign caps. Exclude the five terminal-contact predictors and keep target labels separate.
+- Pre-register treatment/control assignment, equal calling capacity, outcome window, intention-to-treat denominator, sample size, uncertainty, guardrails and stopping rules.
+- Validate atomic reservation, immediate pre-dial eligibility rechecks, idempotent opt-out suppression, audit/replay and rollback with named owners.
+
+## Delivery status
+
+Analytical totals and benchmark figures reconcile. CRM controls remain **Defined / Not Executed**. Power BI source work covers `PortfolioRoot`, removal of 21 duplicate visual layers and friendlier labels; native refresh and selected filtering/reset checks were exercised in Desktop. Five revised diagrams distinguish implemented evidence from proposals. Full interaction UAT and stakeholder/Compliance sign-off remain open.
+
+Costs, deposit value, live eligibility and randomized outcomes are absent. No financial assumptions or financial returns are presented.
+
+[Evidence and review status](portfolio_review.md) · [BRD](../04_requirements/BRD.md) · [Test registry](../04_requirements/RTM_test_cases_and_UAT.md) · [Risks](risk_and_decisions.md) · [Application fit](application_fit.md)

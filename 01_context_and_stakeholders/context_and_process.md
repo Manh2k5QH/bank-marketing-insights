@@ -1,12 +1,14 @@
 # Context, Stakeholder Map, RACI, and Process
 
 ## Business context
-A retail bank runs a calling campaign to sell term deposits. Telesales capacity is limited; mass calling creates cost, reduces productivity, and may increase complaints. The objective is to support call prioritization, not replace agent judgment or turn the score into a credit decision.
+The UCI source records term-deposit marketing outcomes. This case study examines historical subscription patterns and offline ranking under limited selection capacity. It does not establish how a particular bank operates, what its staffing costs are, or whether its customers experienced complaints.
+
+**Delivery boundary:** the implemented portfolio uses only real UCI `bank-full.csv` for historical analysis, offline ranking and Power BI reporting (FR-13/14). The roles below are candidate stakeholders for discovery, not identified interview participants. The CRM target design is proposed; no deployed controls or approval are claimed.
 
 ## Stakeholder map
 | Stakeholder | Needs/decisions | Influence | Engagement |
 |---|---|---:|---|
-| Sales Director | ROI, contract count, productivity | High | Approve KPI, pilot gate |
+| Sales Director | Subscriptions, capacity and productivity | High | Approve KPI, pilot gate |
 | Telesales Manager | Queue allocation, team capacity | High | UAT, frequency policy |
 | Telesales Agent | Clear queue, prioritization reasons, fast workflow | Medium | Interview, usability test |
 | Marketing/Campaign | Targeting, content, calling schedule | Medium | Define campaign |
@@ -21,10 +23,12 @@ A retail bank runs a calling campaign to sell term deposits. Telesales capacity 
 | KPI & success criteria | A | R | C | C | C | C |
 | Data dictionary/feature eligibility | I | C | C | R | A | I |
 | Scoring model | I | C | C | R | A | I |
-| Queue policy | A | R | C | C | A | C |
+| Queue policy | A | R | C | C | C | C |
 | CRM implementation | I | C | A/R | C | C | I |
-| UAT & pilot | A | R | R | C | A | C |
-| Monitoring/rollback | A | R | R | R | A | I |
+| UAT & pilot | A | R | R | C | C | C |
+| Monitoring/rollback | A | R | R | R | C | I |
+
+Each deliverable has one Accountable role. Compliance consultation does not replace the separate Compliance approval gate. Role assignments remain proposed.
 
 ## Elicitation questions
 1. When is conversion defined, and does it require post-call confirmation?
@@ -43,23 +47,22 @@ A retail bank runs a calling campaign to sell term deposits. Telesales capacity 
 14. Are there customer groups requiring a minimum service rate?
 15. Which channel receives consent, and where is consent evidence stored?
 
-## AS-IS process
-1. Marketing creates a list based on campaign criteria.
-2. The list is loaded into the CRM/queue; priority may be based on manual rules.
-3. The agent calls the customer; outcomes, call count, and notes are updated.
-4. The supervisor monitors call volume and conversion after the campaign ends.
-5. Opt-out/complaint feedback may need to be synchronized with the suppression list.
+## Current-state evidence and discovery gap
 
-**Pain points to confirm:** inconsistent prioritization; missing reason codes; no cross-campaign frequency control; volume-oriented KPIs; limited traceability for data and overrides.
+The current state that can be inspected is the research delivery: the original CSV, independent SQL/Python analysis, exported evidence, and the Power BI report. Its [workflow diagram](../04_requirements/process_diagrams/research.svg) follows the actual implementation.
 
-## TO-BE process
+The dataset does not reveal a bank’s queue allocation, consent synchronization, callback policy, current staffing or approval process. No operational AS-IS diagram is asserted. Validate those questions through named stakeholders, process walkthroughs and system evidence before proposing a change against a baseline.
+
+Potential improvement areas are discovery questions, not diagnosed bank defects. Record the source, owner, date and corroborating evidence for any pain point before including it in a business case.
+
+## Proposed target process
 1. CRM retrieves the eligible customer list and checks consent, suppression, and frequency caps.
 2. The data service creates a feature snapshot using only data available before scoring.
 3. The scoring service returns the score, priority band, reason codes, model version, and `scored_at`.
-4. The queue engine applies business rules and allocates work based on agent capacity.
-5. The agent calls and records the outcome, opt-out, complaint, and required next action.
+4. The queue engine applies rules and capacity limits, then atomically reserves a customer to one agent across active queues; concurrent requests cannot claim the same customer.
+5. Immediately before dialing, recheck current consent, suppression and cross-campaign caps; deny contact on stale/unknown eligibility. Record outcome and next action. Opt-out blocks outbound contact immediately and emits an idempotent, retriable suppression update; duplicate/reordered events cannot undo suppression.
 6. The supervisor monitors KPIs, fairness, drift, and overrides; Compliance reviews the audit log.
 7. The A/B test and review gate determine whether to scale, adjust, or roll back.
 
-## Out of scope for the MVP
+## Out of scope for the proposed CRM MVP
 Automated rate/product decisions; credit origination; automated voice-bot calling; replacement of consent management; customer-lifetime-value optimization.

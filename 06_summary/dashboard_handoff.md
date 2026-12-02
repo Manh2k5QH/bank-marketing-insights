@@ -1,9 +1,23 @@
-# Bàn giao báo cáo Power BI
+# Power BI handoff
 
-[Report PBIX](../05_power_bi/Bank_Marketing_Insights.pbix) đã được tạo bằng Power BI Desktop, nạp dữ liệu và kiểm tra hiển thị ba trang.
+[Native PBIX](../05_power_bi/Bank_Marketing_Insights.pbix) · [PDF preview](../05_power_bi/Bank_Marketing_Insights.pdf) · [Editable PBIP](../05_power_bi/Bank_Marketing_Insights.pbip) · [Implemented DAX](../05_power_bi/sage_measures.dax) · [Model and relationship guide](power_bi_implementation.md).
 
-[PBIP nguồn](../05_power_bi/Bank_Marketing_Insights.pbip) · [DAX thực tế](../05_power_bi/sage_measures.dax) · [Hướng dẫn report](../05_power_bi/README.md).
+The PBIX was saved through Power BI Desktop after a successful refresh. The editable semantic model uses native TMDL: five tables, three active single-direction relationships and 27 measures. ModelBenchmark is disconnected. Change the **PortfolioRoot** parameter when refreshing on another machine.
 
-Model import có 5 bảng, 3 relationship một chiều và 27 measures. Đối soát tại Desktop 45.211 hồ sơ trong bảng, 5.289 đăng ký và tỷ lệ 11,70%. Trang benchmark mặc định Logistic Regression / top 30% đạt 4.069 hồ sơ, precision 45,66% và lift 1,80×. Trang chất lượng hiển thị unknown channel 28,80% và unknown education 4,11%.
+## Executed representative checks — 2 December 2026
 
-PBIX được lưu cục bộ. Refresh trên máy khác cần cập nhật đường dẫn File.Contents. UAT nghiệp vụ và pilot CRM cần stakeholder thực hiện theo bộ tiêu chí đã bàn giao.
+| Check | Observed result |
+|---|---|
+| Overview, all source | 45,211 records; 5,289 subscriptions; 11.70% |
+| Prior outcome = success | 1,511 records; 978 subscriptions; 64.73%; clear restores totals |
+| Month ordering | Jan through Dec; the baseline remains fixed in the selected cohort view |
+| Ranking, unfiltered default | LR / 30%: 4,069 selected; 45.66%; 1.80x |
+| Capacity 10%, then 20% | 1,356 / 64.75% / 2.55x; 2,712 / 53.02% / 2.09x |
+| Clear capacity selection | Default LR / 30% cards restored |
+| Quality page | 45,211 records; unknown channel 28.80%; unknown education 4.11% |
+| Visual review | Three English pages; theme imported natively; duplicate layers and footer placeholders removed; note overflow corrected |
+| Export | Three-page PDF produced by Desktop; README images rendered from that PDF |
+
+The nine native navigation actions have valid destinations and original icon resources. Desktop editing requires **Ctrl+click**; reading mode uses a normal click. Their configuration was checked; a complete action-by-action Ctrl+click/reading-mode execution is not recorded. Explicit multi-model/multi-capacity cases also remain for full UAT.
+
+These checks are representative portfolio verification, not stakeholder acceptance. TC-16/17 remain partially executed; CRM TC-01–15 remain Defined / Not Executed. No publication to Power BI Service or live CRM implementation is claimed. See [validation record](validation_results.md) and [test registry](../04_requirements/RTM_test_cases_and_UAT.md).
