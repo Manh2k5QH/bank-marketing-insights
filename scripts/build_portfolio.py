@@ -1,19 +1,14 @@
 import argparse, csv, json
 from pathlib import Path
 from collections import defaultdict
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.ticker import PercentFormatter
-from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from sklearn.pipeline import Pipeline
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import average_precision_score, roc_auc_score
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '03_model_and_value'))
+from run_models import read_csv, prepare, evaluate, split_index, reproducibility
 
 
 def load_rows(path):
-    with open(path, newline='', encoding='utf-8-sig') as f:
-        return list(csv.DictReader(f, delimiter=';'))
+    return read_csv(path)
 
 
 def rate(rows):
@@ -24,41 +19,36 @@ def segment(rows, key_fn):
     groups = defaultdict(list)
     for row in rows:
         groups[key_fn(row)].append(row)
-    return [(k, len(v), rate(v)) for k, v in groups.items()]
+    return [(k, len(v), rate(v)) for k, v in sorted(groups.items())]
 
 
 def fit_model(rows):
-    features = ['age', 'job', 'marital', 'education', 'default', 'balance', 'housing', 'loan', 'pdays', 'previous', 'poutcome']
-    categorical = {'job','marital','education','default','housing','loan','poutcome'}
-    cats = [i for i, c in enumerate(features) if c in categorical]
-    nums = [i for i in range(len(features)) if i not in cats]
-    X = [[r[c] for c in features] for r in rows]
-    y = np.array([r['y'] == 'yes' for r in rows], dtype=int)
-    pre = ColumnTransformer([('cat', OneHotEncoder(handle_unknown='ignore', sparse_output=False), cats), ('num', StandardScaler(), nums)])
+    from sklearn.pipeline import Pipeline
+    from sklearn.linear_model import LogisticRegression
+
+    X, y, pre = prepare(rows)
+    cut = split_index(len(rows))
     model = Pipeline([('pre', pre), ('clf', LogisticRegression(max_iter=1000, class_weight='balanced'))])
-    cut = int(len(rows) * 0.7)
-    model.fit(X[:cut], y[:cut])
-    pred = model.predict_proba(X[cut:])[:, 1]
-    actual = y[cut:]
-    order = np.argsort(-pred, kind='stable')
-    total_positive = actual.sum()
-    points = []
-    for percent in range(10, 101, 10):
-        frac = percent / 100
-        k = max(1, len(pred) * percent // 100)
-        selected = actual[order[:k]]
-        precision = float(selected.mean())
-        capture = float(selected.sum() / total_positive) if total_positive else 0
-        baseline = float(actual.mean())
-        points.append({'top_k': round(float(frac), 1), 'precision': precision, 'capture': capture, 'lift': precision / baseline if baseline else 0, 'n': k})
-    return {'roc_auc': float(roc_auc_score(actual, pred)), 'pr_auc': float(average_precision_score(actual, pred)), 'holdout_rate': float(actual.mean()), 'points': points}
+    result = evaluate('logistic_regression', model, X[:cut], y[:cut], X[cut:], y[cut:])
+    # Portfolio charts expose all deciles using the same ranking/count contract.
+    from run_models import topk_points
+    probability = model.predict_proba(X[cut:])[:, 1]
+    result['points'] = [
+        {**{key: value for key, value in p.items() if key != 'selected_records'}, 'n': p['selected_records']}
+        for p in topk_points(y[cut:], probability, range(10, 101, 10))
+    ]
+    result.pop('model')
+    return {**result, 'reproducibility': reproducibility(len(rows))}
 
 
 def chart_segments(rows, out):
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import PercentFormatter
+
     defs = [('poutcome', lambda r: r['poutcome']), ('campaign', lambda r: '1' if r['campaign']=='1' else '2' if r['campaign']=='2' else '3' if r['campaign']=='3' else '4-5' if int(r['campaign'])<=5 else '6+'), ('job', lambda r: r['job'])]
     fig, axes = plt.subplots(1, 3, figsize=(16, 5), constrained_layout=True)
     for ax, (title, fn) in zip(axes, defs):
-        data = sorted(segment(rows, fn), key=lambda x: x[2], reverse=True)
+        data = sorted(segment(rows, fn), key=lambda x: (-x[2], str(x[0])))
         labels = [x[0] for x in data]
         values = [x[2] for x in data]
         bars = ax.barh(labels, values, color='#2A6F97')
@@ -70,13 +60,16 @@ def chart_segments(rows, out):
 
 
 def chart_lift(model, out):
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import PercentFormatter
+
     x = [p['top_k'] for p in model['points']]; lift = [p['lift'] for p in model['points']]; capture = [p['capture'] for p in model['points']]
     fig, ax = plt.subplots(figsize=(9, 5), constrained_layout=True)
     ax.plot(x, lift, marker='o', linewidth=2.5, color='#2A6F97', label='Lift (x)')
     ax.set_xlabel('Share of holdout records selected (top-k)'); ax.set_ylabel('Lift (x)'); ax.set_xticks(x); ax.set_ylim(bottom=0); ax.grid(axis='y', alpha=.2)
     ax2 = ax.twinx(); ax2.plot(x, capture, marker='s', linewidth=2, color='#D1495B', label='Capture')
     ax2.set_ylabel('Capture of conversions'); ax2.yaxis.set_major_formatter(PercentFormatter(1)); ax2.set_ylim(0, 1)
-    ax.axvline(.3, color='#6B7280', linestyle='--', linewidth=1); ax.text(.305, ax.get_ylim()[1]*.92, 'pilot candidate: 30%', fontsize=9)
+    ax.axvline(.3, color='#6B7280', linestyle='--', linewidth=1); ax.text(.305, ax.get_ylim()[1]*.92, 'reporting example: 30%', fontsize=9)
     lines, labels = ax.get_legend_handles_labels(); lines2, labels2 = ax2.get_legend_handles_labels(); ax.legend(lines+lines2, labels+labels2, loc='lower right')
     ax.set_title('Offline baseline: top-k lift and conversion capture')
     fig.savefig(out / 'topk_lift_capture.png', dpi=180); plt.close(fig)
@@ -88,6 +81,9 @@ def outcome_counts(rows):
 
 
 def chart_outcomes(rows, out):
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import PercentFormatter
+
     labels, values = zip(*outcome_counts(rows))
     fig, ax = plt.subplots(figsize=(8, 3), constrained_layout=True)
     bars = ax.barh(labels, values, color=['#2A6F97', '#64748B'])
@@ -117,7 +113,7 @@ def export_powerbi_tables(rows, model, out):
         for dimension, fn in dimensions.items():
             groups = defaultdict(list)
             for r in rows: groups[fn(r)].append(r)
-            for value, group in groups.items(): writer.writerow({'dimension': dimension, 'segment': value, 'records': len(group), 'conversions': sum(x['y']=='yes' for x in group), 'conversion_rate': rate(group)})
+            for value, group in sorted(groups.items()): writer.writerow({'dimension': dimension, 'segment': value, 'records': len(group), 'conversions': sum(x['y']=='yes' for x in group), 'conversion_rate': rate(group)})
     with open(out / 'agg_topk.csv', 'w', newline='', encoding='utf-8') as f:
         fields = ['top_k','selected_records','precision','capture','lift']; writer = csv.DictWriter(f, fieldnames=fields); writer.writeheader()
         for p in model['points']: writer.writerow({'top_k': p['top_k'], 'selected_records': p['n'], 'precision': p['precision'], 'capture': p['capture'], 'lift': p['lift']})

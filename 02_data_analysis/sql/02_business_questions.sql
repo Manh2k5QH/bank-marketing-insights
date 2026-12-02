@@ -12,7 +12,7 @@ SELECT previous_outcome, COUNT(*) AS records,
        ROUND(AVG(conversion_flag), 4) AS conversion_rate
 FROM mart_campaign_analysis
 GROUP BY previous_outcome
-ORDER BY conversion_rate DESC;
+ORDER BY conversion_rate DESC, previous_outcome;
 
 -- Q3. Does repeated calling correlate with lower conversion?
 SELECT campaign_band, COUNT(*) AS records,
@@ -29,7 +29,7 @@ SELECT dimension, segment, records, conversions,
        RANK() OVER (PARTITION BY dimension ORDER BY conversion_rate DESC) AS rate_rank
 FROM mart_segment_kpis
 WHERE records >= 100
-ORDER BY dimension, rate_rank;
+ORDER BY dimension, rate_rank, segment;
 
 -- Q5. Which records would be rejected by a pre-call eligibility rule?
 -- This is a QA template; production consent/suppression tables are not in the research dataset.

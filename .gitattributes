@@ -1,3 +1,6 @@
 * text=auto
+# Preserve the original UCI snapshot bytes and source-order checksum.
+data/bank-full.csv -text
 *.pbix binary
 *.png binary
+*.pdf binary

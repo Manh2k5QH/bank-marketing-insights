@@ -25,7 +25,7 @@
 | Opt-out rate | opt-outs / connected contacts | campaign | customer impact |
 | Complaint rate | complaints / connected contacts | campaign | control metric |
 
-**Cost note:** cost per acquisition and ROI are not calculable from supplied data. They require approved assumptions for cost per attempt, agent time, and value per deposit.
+**Availability:** UCI subscription rate, recorded-attempt ratios and offline ranking metrics are implemented. Contact, opt-out, complaint, pilot ITT and pilot calls-per-conversion metrics are proposed only; no operational events or randomized assignments are present. Cost per acquisition and ROI require real cost and contribution data validated by Finance and are not calculated.
 
 ## Evidence-based segment table
 | Segment | N | Conversion |
@@ -47,6 +47,12 @@ Segment rates are descriptive associations, not causal effects and not automatic
 - Treat `unknown` as an explicit category initially; do not silently impute it to a business value.
 - Verify that every feature is available at `scored_at` and has a source timestamp.
 - Monitor population stability and target rate by campaign/time period.
-- Remove or quarantine post-call fields, especially `duration`, from pre-call scoring.
+- Exclude duration, campaign, contact, day and month from offline predictors. Keep y and derived labels separate; verify point-in-time provenance before operational use.
 
 Contact, opt-out and complaint rates require event-level CRM data. `unknown` channel measures missing channel classification.
+
+## Interpretation contract
+
+Use the whole-source rate (11.69848%) for descriptive historical analysis and the same evaluation cohort’s observed rate for ranking lift (25.42760% in the primary holdout). Report numerator, denominator and population together. No record-level subscription prediction is a causal treatment effect.
+
+In Power BI, empty denominators return BLANK. Benchmark percentages and lift are non-additive and must not be summed across model/capacity rows. Recorded attempts sums the snapshot campaign field; it is not a verified attempt log, unique-customer total or cost measure.
