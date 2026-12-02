@@ -16,6 +16,8 @@ The delivered evidence covers SQL analysis, Python modeling, Power BI source art
 
 A record is a source observation, not a verified unique customer. The 11.70% whole-source rate is the descriptive baseline; the 25.43% holdout rate is the ranking baseline. Offline lift does not establish incremental campaign impact.
 
+Source attribution: [UCI Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original supplied CSV is retained unchanged; analysis outputs and presentation are derived work.
+
 ## Method and data flow
 
 The source is `data/bank-full.csv`. SQL and Python are **independent CSV consumers**: DuckDB reads the raw CSV for staging, QA and KPI views; Python reads the same CSV directly for analysis, model fitting and exported report inputs. Python does not consume the SQL views. Power BI imports the Python-generated fact and model-comparison CSVs; the benchmark table remains separate from historical filters.
