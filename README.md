@@ -56,7 +56,7 @@ The four-window sensitivity check produced top-30% lift ranging from **1.26× to
 
 ![Campaign overview](images/dashboard-overview.png)
 
-*Campaign overview: historical subscription outcomes, customer segments and contact-frequency patterns.*
+*Campaign overview: source records, subscriptions, conversion by previous campaign outcome, outcome mix and pooled month-of-year patterns.*
 
 <details>
 <summary>View the other two report pages</summary>
@@ -65,13 +65,13 @@ The four-window sensitivity check produced top-30% lift ranging from **1.26× to
 
 ![Contact prioritization](images/dashboard-prioritization.png)
 
-*Model performance, capacity selection and the trade-off between precision and positive-outcome capture.*
+*Prioritization: selected records, precision and lift for the selected benchmark, with lift and positive-outcome capture by selection capacity.*
 
 ### Data quality
 
 ![Data quality](images/dashboard-data-quality.png)
 
-*Source coverage and data-quality indicators to support responsible interpretation.*
+*Data quality: unknown contact-channel and education shares, record counts by education, contact-channel mix and pooled month-of-year quality patterns.*
 
 </details>
 
@@ -108,12 +108,22 @@ Choose operational capacity using actual staffing and a pre-registered experimen
 | Process and acceptance | [Process diagrams](04_requirements/process_diagrams/README.md) · [17-case test registry](04_requirements/RTM_test_cases_and_UAT.md) |
 | Decision support | [Executive brief](06_summary/executive_one_pager.md) · [Risks and decisions](06_summary/risk_and_decisions.md) |
 
+## Diagrams
+
+All editable diagrams and SVG previews are stored in [04_requirements/process_diagrams](04_requirements/process_diagrams/README.md). Open a `.drawio` file in diagrams.net and select the named page.
+
+| Diagram page | Editable source | SVG preview |
+|---|---|---|
+| Implemented research workflow | [Process diagrams](04_requirements/process_diagrams/bank_telemarketing_process.drawio) | [research.svg](04_requirements/process_diagrams/research.svg) |
+| Proposed pre-dial controls | [Process diagrams](04_requirements/process_diagrams/bank_telemarketing_process.drawio) | [contact.svg](04_requirements/process_diagrams/contact.svg) |
+| Implemented semantic model | [Analysis diagrams](04_requirements/process_diagrams/analysis_delivery.drawio) | [semantic.svg](04_requirements/process_diagrams/semantic.svg) |
+| Ordered validation design | [Analysis diagrams](04_requirements/process_diagrams/analysis_delivery.drawio) | [validation.svg](04_requirements/process_diagrams/validation.svg) |
+| Proposed controlled pilot | [Analysis diagrams](04_requirements/process_diagrams/analysis_delivery.drawio) | [pilot.svg](04_requirements/process_diagrams/pilot.svg) |
+
 <details>
-<summary>Research workflow</summary>
+<summary>View the research workflow</summary>
 
 ![Implemented research workflow](04_requirements/process_diagrams/research.svg)
-
-*Implemented analytical workflow; proposed CRM and pilot processes are documented separately.*
 
 </details>
 
